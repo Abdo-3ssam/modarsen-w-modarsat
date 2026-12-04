@@ -1,70 +1,593 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <!-- Meta -->
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="Eduleb - Education HTML Template" />
+    <meta
+      name="description"
+      content="مدونة مدرسين ومدرسات - مقالات ونصائح تعليمية للطلاب وأولياء الأمور والمعلمين."
+    />
     <meta
       name="keywords"
-      content="agency, business, corporate, creative, html5, modern, multipurpose, One Page, parallax, startup"
+      content="مدرسين, مدرسات, مقالات تعليمية, تعليم, السعودية, قدرات, تحصيلي"
     />
-    <!-- SITE TITLE -->
-    <title>مدرسين ومدرسات | منصتك التعليمية</title>
-    <!-- Latest Bootstrap min CSS -->
+    <title>مدونة مدرسين ومدرسات | مقالات تعليمية</title>
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
-    <!-- Google Font -->
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000;1,9..40,100..1000&display=swap"
       rel="stylesheet"
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <!-- Font Awesome CSS -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
     <link rel="stylesheet" href="assets/fonts/font-awesome.min.css" />
     <link rel="stylesheet" href="assets/fonts/themify-icons.css" />
-    <!--- owl carousel Css-->
     <link rel="stylesheet" href="assets/owlcarousel/css/owl.carousel.css" />
     <link rel="stylesheet" href="assets/owlcarousel/css/owl.theme.css" />
-    <!--jquery-simple-mobilemenu Css-->
     <link rel="stylesheet" href="assets/css/jquery-simple-mobilemenu.css" />
-    <!-- MAGNIFIC CSS -->
     <link rel="stylesheet" href="assets/css/magnific-popup.css" />
-    <!-- animate CSS -->
     <link rel="stylesheet" href="assets/css/animate.css" />
-    <!-- Style CSS -->
     <link rel="stylesheet" href="assets/css/style.css" />
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <style>
+      @media (max-width: 991px) {
+        #navigation {
+          padding: 20px;
+        }
+        #sm_menu_ham {
+          right: auto !important;
+          left: 20px !important;
+          top: 35px !important;
+        }
+        #navigation .col-20.align-self-center {
+          width: 100%;
+          display: flex;
+          justify-content: flex-start;
+        }
+      }
+      @media (max-width: 575px) {
+        #navigation {
+          padding: 30px 20px;
+        }
+        #sm_menu_ham {
+          left: 15px !important;
+          top: 30px !important;
+        }
+      }
+      .header-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 17px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .header-whatsapp i {
+        font-size: 26px;
+      }
+      .header-whatsapp:hover {
+        background: #1ebe5b;
+        color: #fff;
+        transform: translateY(-2px);
+      }
+      .whatsapp-float {
+        display: none;
+      }
+      @media (max-width: 1199px) {
+        .whatsapp-float {
+          position: fixed;
+          bottom: 20px;
+          left: 20px;
+          width: 52px;
+          height: 52px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #25d366;
+          color: #fff;
+          border-radius: 50%;
+          font-size: 30px;
+          text-decoration: none;
+          box-shadow: 0 4px 14px #25d36673;
+          z-index: 9999;
+        }
+      }
+      @media (max-width: 575px) {
+        .whatsapp-float {
+          width: 48px;
+          height: 48px;
+          font-size: 28px;
+          bottom: 15px;
+          left: 15px;
+        }
+      }
+      .blog-area {
+        padding: 85px 0;
+      }
+      .blog-intro {
+        max-width: 850px;
+        margin: 0 auto 45px;
+      }
+      .blog-intro p {
+        line-height: 2;
+        color: #777;
+      }
+      .article-card {
+        height: 100%;
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+        margin-bottom: 30px;
+        border: 1px solid #eee;
+      }
+      .article-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+      }
+      .article-card-image {
+        height: 220px;
+        overflow: hidden;
+        background: #f3f3f3;
+      }
+      .article-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+      .article-card:hover .article-card-image img {
+        transform: scale(1.05);
+      }
+      .article-card-body {
+        padding: 23px;
+        text-align: right;
+      }
+      .article-meta {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        color: #888;
+        font-size: 13px;
+        margin-bottom: 13px;
+      }
+      .article-meta i {
+        margin-left: 5px;
+        color: #6338ee;
+      }
+      .article-card-body h3 {
+        font-size: 20px;
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .article-card-body h3 a {
+        color: #222;
+        text-decoration: none;
+      }
+      .article-card-body p {
+        color: #777;
+        line-height: 1.9;
+        min-height: 82px;
+        margin-bottom: 18px;
+      }
+      .article-read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #6338ee;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .article-read-more:hover {
+        color: #4220b5;
+      }
+      .blog-empty {
+        display: none;
+        text-align: center;
+        padding: 35px;
+        background: #f8f7ff;
+        border-radius: 12px;
+        color: #666;
+      }
+      .footer {
+        width: 100%;
+        overflow: hidden;
+      }
+      .footer-main-row {
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 35px;
+      }
+      .footer-main-row > div {
+        min-width: 0;
+      }
+      .footer .single_footer {
+        width: 100%;
+        height: 100%;
+        overflow-wrap: break-word;
+      }
+      .footer .single_footer p {
+        line-height: 1.9;
+        overflow-wrap: break-word;
+      }
+      .footer .single_footer ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .footer .single_footer ul li {
+        margin-bottom: 10px;
+      }
+      .footer .single_footer ul li a {
+        display: inline-block;
+        line-height: 1.8;
+        overflow-wrap: break-word;
+      }
+      .footer .sf_contact {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+      .footer .sf_contact > span {
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+      .footer .sf_contact p {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .foot_copy {
+        width: 100%;
+        background: #151515;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 18px 0;
+        overflow: hidden;
+      }
+      .foot_copy .footer_copyright {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin: 0;
+      }
+      .foot_copy .copyright-text {
+        color: #ccc;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+      }
+      .foot_copy .copyright-year {
+        color: #fff;
+        font-weight: 600;
+      }
+      .foot_copy .developer-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .foot_copy .developer-label {
+        color: #999;
+        font-size: 13px;
+      }
+      .foot_copy .developer-name,
+      .foot_copy .developer-phone {
+        color: #c0c0c0;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .foot_copy .developer-name:hover,
+      .foot_copy .developer-phone:hover {
+        color: #fff;
+      }
+      .foot_copy .footer-separator {
+        width: 1px;
+        height: 17px;
+        background: #c0c0c059;
+      }
+      @media (max-width: 991px) {
+        .footer-main-row {
+          row-gap: 32px;
+        }
+        .footer .single_footer {
+          height: auto;
+        }
+        .foot_copy .footer_copyright {
+          justify-content: center;
+          text-align: center;
+        }
+      }
+      @media (max-width: 767px) {
+        .footer {
+          padding-top: 50px;
+          padding-bottom: 40px;
+        }
+        .footer-main-row > div {
+          width: 100%;
+        }
+        .footer .single_footer {
+          text-align: right;
+        }
+        .footer .single_footer h4 {
+          font-size: 20px;
+          margin-bottom: 18px;
+        }
+        .footer .single_footer p,
+        .footer .single_footer ul li,
+        .footer .single_footer ul li a {
+          font-size: 15px;
+          line-height: 2;
+        }
+        .foot_copy {
+          padding: 22px 14px;
+        }
+        .foot_copy .footer_copyright {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .footer {
+          padding-top: 42px;
+          padding-bottom: 35px;
+        }
+        .footer .single_footer h4 {
+          font-size: 19px;
+        }
+        .foot_copy {
+          padding: 20px 12px;
+        }
+        .foot_copy .copyright-text {
+          font-size: 13px;
+        }
+      }
+
+      .article-admin-area {
+        padding: 65px 0;
+        background: #f8f7fc;
+      }
+      .article-admin-box {
+        max-width: 1000px;
+        margin: auto;
+        background: #fff;
+        padding: 32px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+        border: 1px solid #eee;
+      }
+      .article-admin-heading {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .article-admin-heading h2 {
+        font-size: 27px;
+        margin-bottom: 10px;
+        color: #222;
+      }
+      .article-admin-heading p {
+        color: #777;
+        line-height: 1.9;
+        margin: 0;
+      }
+      .article-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .article-form-group {
+        margin-bottom: 18px;
+      }
+      .article-form-group.full {
+        grid-column: 1/-1;
+      }
+      .article-form-group label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #333;
+      }
+      .article-form-control {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px 14px;
+        min-height: 48px;
+        background: #fff;
+        outline: none;
+      }
+      .article-form-control:focus {
+        border-color: #6338ee;
+        box-shadow: 0 0 0 3px rgba(99, 56, 238, 0.1);
+      }
+      textarea.article-form-control {
+        min-height: 125px;
+        resize: vertical;
+        line-height: 1.8;
+      }
+      #article-content-input {
+        min-height: 230px;
+      }
+      .article-image-preview {
+        display: none;
+        max-width: 220px;
+        max-height: 150px;
+        object-fit: cover;
+        border-radius: 9px;
+        margin-top: 12px;
+        border: 1px solid #eee;
+      }
+      .article-admin-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .article-admin-btn {
+        border: 0;
+        border-radius: 25px;
+        padding: 12px 25px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .article-admin-btn.primary {
+        background: #6338ee;
+        color: #fff;
+      }
+      .article-admin-btn.primary:hover {
+        background: #4924c9;
+      }
+      .article-admin-btn.secondary {
+        background: #eee;
+        color: #444;
+      }
+      .article-admin-btn.danger {
+        background: #fff0f0;
+        color: #c62828;
+      }
+      .article-admin-notice {
+        display: none;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin: 18px 0;
+        line-height: 1.8;
+      }
+      .article-admin-notice.success {
+        display: block;
+        background: #eaf8ef;
+        color: #176b35;
+      }
+      .article-admin-notice.error {
+        display: block;
+        background: #fff0f0;
+        color: #a32121;
+      }
+      .saved-articles-admin {
+        margin-top: 35px;
+        border-top: 1px solid #eee;
+        padding-top: 25px;
+      }
+      .saved-articles-admin h3 {
+        font-size: 21px;
+        margin-bottom: 18px;
+      }
+      .saved-article-row {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .saved-article-row img {
+        width: 75px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 7px;
+      }
+      .saved-article-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .saved-article-info strong {
+        display: block;
+        color: #222;
+        margin-bottom: 5px;
+      }
+      .saved-article-info small {
+        color: #888;
+      }
+      .saved-article-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .saved-article-actions button {
+        border: 0;
+        border-radius: 18px;
+        padding: 7px 13px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .saved-article-actions .edit {
+        background: #eee;
+        color: #333;
+      }
+      .saved-article-actions .delete {
+        background: #fff0f0;
+        color: #c62828;
+      }
+      .admin-local-warning {
+        font-size: 13px;
+        color: #176b35;
+        background: #eaf8ef;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        line-height: 1.8;
+      }
+      .admin-login-panel {
+        max-width: 760px;
+        margin: 25px auto 5px;
+        padding: 25px;
+        background: #faf9ff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+      }
+      .admin-login-panel h3 {
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+      .admin-login-panel > p {
+        color: #777;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+      @media (max-width: 767px) {
+        .article-admin-box {
+          padding: 22px 16px;
+        }
+        .article-form-grid {
+          grid-template-columns: 1fr;
+        }
+        .article-form-group.full {
+          grid-column: auto;
+        }
+        .saved-article-row {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .saved-article-actions {
+          width: 100%;
+          padding-right: 90px;
+        }
+      }
+    </style>
   </head>
-
   <body data-spy="scroll" data-offset="80">
-    <!-- START PRELOADER -->
-    <div class="preloaders">
-      <span class="loader"></span>
-    </div>
-    <!-- END PRELOADER -->
-
-    <!-- START NAVBAR -->
+    <div class="preloaders"><span class="loader"></span></div>
     <div id="navigation" class="navbar-light bg-faded site-navigation">
       <div class="container-fluid">
         <div class="row">
-          <!-- LOGO -->
           <div class="col-20 align-self-center">
             <div
               class="site-logo"
@@ -73,7 +596,6 @@
                 height: 65px;
                 display: flex;
                 align-items: center;
-                justify-content: flex-start;
                 overflow: hidden;
               "
             >
@@ -85,8 +607,7 @@
                   width: 100%;
                   height: 100%;
                 "
-              >
-                <img
+                ><img
                   src="assets/img/logo modarsen (2).jpeg"
                   alt="شعار الموقع"
                   style="
@@ -94,21 +615,15 @@
                     height: 100%;
                     object-fit: contain;
                     transform: scale(0.9);
-                    transform-origin: center;
                   "
-                />
-              </a>
+              /></a>
             </div>
           </div>
-          <!-- END LOGO -->
-
-          <!-- DESKTOP MENU -->
           <div class="col-60 d-flex">
             <nav id="main-menu">
               <ul>
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="about.html">من نحن</a></li>
-
                 <li class="menu-item-has-children">
                   <a href="#cities">المدن</a>
                   <ul>
@@ -130,17 +645,14 @@
                     </li>
                   </ul>
                 </li>
-
                 <li class="menu-item-has-children">
                   <a href="#">عن المنصة</a>
                   <ul>
-                    <li><a href="instructor.html">المدرسين والمدرسات</a></li>
-                    <li><a href="ins_details.html">تفاصيل المدرس</a></li>
-                    <li><a href="pricing.html">خطط الأسعار</a></li>
+                    <li><a href="instructor.html">مدونتنا</a></li>
+                    <!-- <li><a href="pricing.html">خطط الأسعار</a></li> -->
                     <li><a href="faq.html">الأسئلة الشائعة</a></li>
                   </ul>
                 </li>
-
                 <li class="menu-item-has-children">
                   <a href="blog.html">الأقسام التعليمية</a>
                   <ul>
@@ -174,14 +686,10 @@
                     </li>
                   </ul>
                 </li>
-
                 <li><a href="contact.html">اتصل بنا</a></li>
               </ul>
             </nav>
           </div>
-          <!-- END DESKTOP MENU -->
-
-          <!-- WHATSAPP -->
           <div class="col-20 d-none d-xl-block text-end align-self-center">
             <a
               href="https://wa.me/966574550713"
@@ -189,18 +697,13 @@
               rel="noopener noreferrer"
               class="header-whatsapp"
               aria-label="تواصل معنا عبر واتساب"
+              ><i class="fa-brands fa-whatsapp"></i
+              ><span dir="ltr">+966 57 455 0713</span></a
             >
-              <i class="fa-brands fa-whatsapp"></i>
-              <span dir="ltr">+966 57 455 0713</span>
-            </a>
           </div>
-          <!-- END WHATSAPP -->
-
-          <!-- MOBILE MENU -->
           <ul class="mobile_menu">
             <li><a href="index.html">الرئيسية</a></li>
             <li><a href="about.html">من نحن</a></li>
-
             <li>
               <a href="#cities">المدن</a>
               <ul class="sub-menu">
@@ -216,408 +719,268 @@
                 </li>
               </ul>
             </li>
-
             <li>
               <a href="#">عن المنصة</a>
               <ul class="sub-menu">
-                <li><a href="instructor.html">المدرسين والمدرسات</a></li>
-                <li><a href="ins_details.html">تفاصيل المدرس</a></li>
-                <li><a href="pricing.html">خطط الأسعار</a></li>
+                <li><a href="instructor.html">مدونتنا</a></li>
+                <!-- <li><a href="pricing.html">خطط الأسعار</a></li> -->
                 <li><a href="faq.html">الأسئلة الشائعة</a></li>
               </ul>
             </li>
-
-            <li>
-              <a href="blog.html">الأقسام التعليمية</a>
-              <ul class="sub-menu">
-                <li>
-                  <a href="blog_single.html?category=foundation">التأسيس</a>
-                </li>
-                <li>
-                  <a href="blog_single.html?category=primary"
-                    >المرحلة الابتدائية</a
-                  >
-                </li>
-                <li>
-                  <a href="blog_single.html?category=middle"
-                    >المرحلة المتوسطة</a
-                  >
-                </li>
-                <li>
-                  <a href="blog_single.html?category=secondary"
-                    >المرحلة الثانوية</a
-                  >
-                </li>
-                <li>
-                  <a href="blog_single.html?category=university"
-                    >المرحلة الجامعية</a
-                  >
-                </li>
-                <li>
-                  <a href="blog_single.html?category=aptitude"
-                    >القدرات والتحصيلي</a
-                  >
-                </li>
-              </ul>
-            </li>
-
+            <li><a href="blog.html">الأقسام التعليمية</a></li>
             <li><a href="contact.html">اتصل بنا</a></li>
           </ul>
-          <!-- END MOBILE MENU -->
         </div>
-        <!-- END ROW -->
       </div>
-      <!-- END CONTAINER -->
     </div>
-    <!-- END NAVBAR -->
-
-    <style>
-      @media only screen and (max-width: 991px) {
-        #navigation {
-          padding: 20px 20px;
-        }
-
-        #sm_menu_ham {
-          right: auto !important;
-          left: 20px !important;
-          top: 35px !important;
-        }
-
-        #navigation .col-20.align-self-center {
-          width: 100%;
-          display: flex;
-          justify-content: flex-start;
-        }
-
-        .site-logo {
-          width: 130px;
-        }
-      }
-
-      @media only screen and (max-width: 575px) {
-        #navigation {
-          padding: 30px 20px;
-        }
-
-        #sm_menu_ham {
-          left: 15px !important;
-          top: 30px !important;
-        }
-
-        .site-logo {
-          width: 115px;
-        }
-      }
-
-      .header-whatsapp {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 20px;
-        background: #25d366;
-        color: #fff;
-        border-radius: 30px;
-        font-weight: 600;
-        font-size: 17px;
-        text-decoration: none;
-        transition: 0.3s;
-      }
-
-      .header-whatsapp i {
-        font-size: 26px;
-        line-height: 1;
-      }
-
-      .header-whatsapp span {
-        unicode-bidi: isolate;
-        white-space: nowrap;
-      }
-
-      .header-whatsapp:hover,
-      .header-whatsapp:focus {
-        background: #1ebe5b;
-        color: #fff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(37, 211, 102, 0.35);
-      }
-
-      .whatsapp-float {
-        display: none;
-      }
-
-      @media only screen and (max-width: 1199px) {
-        .whatsapp-float {
-          position: fixed;
-          bottom: 20px;
-          left: 20px;
-          right: auto;
-          width: 52px;
-          height: 52px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: #25d366;
-          color: #fff;
-          border-radius: 50%;
-          font-size: 30px;
-          text-decoration: none;
-          box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-          z-index: 9999;
-          transition: 0.3s;
-        }
-
-        .whatsapp-float i {
-          line-height: 1;
-        }
-
-        .whatsapp-float:hover,
-        .whatsapp-float:focus {
-          background: #1ebe5b;
-          color: #fff;
-          transform: scale(1.08);
-        }
-      }
-
-      @media only screen and (max-width: 575px) {
-        .whatsapp-float {
-          width: 48px;
-          height: 48px;
-          font-size: 28px;
-          bottom: 15px;
-          left: 15px;
-        }
-      }
-    </style>
-
-    <!-- START SECTION TOP -->
-
     <section class="section-top" dir="rtl">
       <div class="container">
         <div class="col-lg-10 offset-lg-1 text-center">
           <div
             class="section-top-title wow fadeInRight"
             data-wow-duration="1s"
-            data-wow-delay="0.3s"
-            data-wow-offset="0"
+            data-wow-delay=".3s"
           >
-            <h1>عن المنصه</h1>
-
+            <h1>مدونتنا</h1>
             <ul>
               <li><a href="index.html">الرئيسية</a></li>
-              <li>/ المدرسين والمدرسات</li>
+              <li>/ مدونتنا</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- END SECTION TOP -->
-
-    <!-- START TEAM / INSTRUCTORS -->
-    <section class="team_area section-padding" dir="rtl">
+    <section class="blog-area" dir="rtl">
       <div class="container">
-        <div class="section-title text-center">
-          <h2>تعرف على مدرسينا</h2>
+        <div class="section-title text-center blog-intro">
+          <h2>تصفح أحدث مقالاتنا</h2>
           <p>
-            يضم موقع مدرسين و مدرسات مجموعة من المدرسين المتخصصين في مختلف
-            المواد والمراحل التعليمية، لمساعدة الطلاب على الفهم والتأسيس وتحقيق
-            أفضل استفادة من رحلتهم التعليمية.
+            اكتشف مقالات ونصائح تعليمية تساعد الطلاب وأولياء الأمور والمعلمين
+            على تطوير العملية التعليمية، والاستعداد للاختبارات، وتحقيق أفضل
+            النتائج.
           </p>
         </div>
-
-        <div class="row">
-          <!-- TEACHER 1: ABDELRAHMAN ESSAM -->
-          <div
-            class="col-lg-3 col-sm-6 col-xs-12 wow fadeInUp"
-            data-wow-duration="1s"
-            data-wow-delay="0.1s"
-            data-wow-offset="0"
-          >
-            <a
-              href="ins_details.html?teacher=teacher1"
-              class="teacher-card-link"
-            >
-              <div class="our-team">
-                <div class="team-content">
-                  <img
-                    src="assets/img/team/team2.jpg  "
-                    alt="الأستاذ عبدالرحمن عصام"
-                  />
-                </div>
-
-                <div class="team-prof">
-                  <h3>أ/ عبدالرحمن عصام</h3>
-                  <span>مدرس رياضيات</span>
-                </div>
-
-                <div class="sth_det2">
-                  <span>عرض الملف الشخصي</span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <!-- END TEACHER 1 -->
-
-          <!-- TEACHER 2: EMAN -->
-          <div
-            class="col-lg-3 col-sm-6 col-xs-12 wow fadeInUp"
-            data-wow-duration="1s"
-            data-wow-delay="0.2s"
-            data-wow-offset="0"
-          >
-            <a
-              href="ins_details.html?teacher=teacher2"
-              class="teacher-card-link"
-            >
-              <div class="our-team">
-                <div class="team-content">
-                  <img src="assets/img/team/team1.jpg" alt="الأستاذة إيمان" />
-                </div>
-
-                <div class="team-prof">
-                  <h3>أ/ إيمان</h3>
-                  <span>مدرسة لغة عربية</span>
-                </div>
-
-                <div class="sth_det2">
-                  <span>عرض الملف الشخصي</span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <!-- END TEACHER 2 -->
-
-          <!-- TEACHER 3: AHMED -->
-          <div
-            class="col-lg-3 col-sm-6 col-xs-12 wow fadeInUp"
-            data-wow-duration="1s"
-            data-wow-delay="0.3s"
-            data-wow-offset="0"
-          >
-            <a
-              href="ins_details.html?teacher=teacher3"
-              class="teacher-card-link"
-            >
-              <div class="our-team">
-                <div class="team-content">
-                  <img
-                    src="assets/img/team/team4.jpg"
-                    alt="الأستاذ أحمد محمد"
-                  />
-                </div>
-
-                <div class="team-prof">
-                  <h3>أ/ أحمد محمد</h3>
-                  <span>مدرس علوم</span>
-                </div>
-
-                <div class="sth_det2">
-                  <span>عرض الملف الشخصي</span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <!-- END TEACHER 3 -->
-
-          <!-- TEACHER 4: SARA -->
-          <div
-            class="col-lg-3 col-sm-6 col-xs-12 wow fadeInUp"
-            data-wow-duration="1s"
-            data-wow-delay="0.4s"
-            data-wow-offset="0"
-          >
-            <a
-              href="ins_details.html?teacher=teacher4"
-              class="teacher-card-link"
-            >
-              <div class="our-team">
-                <div class="team-content">
-                  <img
-                    src="assets/img/team/team3.jpg"
-                    alt="الأستاذة سارة محمود"
-                  />
-                </div>
-
-                <div class="team-prof">
-                  <h3>أ/ سارة محمود</h3>
-                  <span>مدرسة لغة إنجليزية</span>
-                </div>
-
-                <div class="sth_det2">
-                  <span>عرض الملف الشخصي</span>
-                </div>
-              </div>
-            </a>
-          </div>
-          <!-- END TEACHER 4 -->
+        <div class="row" id="articles-container"></div>
+        <div class="blog-empty" id="articles-empty">
+          لا توجد مقالات منشورة حاليًا. يرجى زيارة المدونة مرة أخرى قريبًا.
         </div>
       </div>
     </section>
-    <!-- END TEAM / INSTRUCTORS -->
-
-    <style>
-      /* Instructor Cards */
-      .teacher-card-link {
-        display: block;
-        height: 100%;
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .teacher-card-link:hover,
-      .teacher-card-link:focus {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .teacher-card-link .our-team {
-        height: 100%;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .teacher-card-link:hover .our-team {
-        transform: translateY(-5px);
-      }
-
-      .teacher-card-link .team-content img {
-        width: 100%;
-        display: block;
-        object-fit: cover;
-      }
-
-      .teacher-card-link .team-prof {
-        text-align: center;
-        direction: rtl;
-      }
-
-      .teacher-card-link .team-prof h3 {
-        margin-bottom: 8px;
-      }
-
-      .teacher-card-link .team-prof span {
-        direction: rtl;
-      }
-
-      .teacher-card-link .sth_det2 {
-        text-align: center;
-        direction: rtl;
-      }
-
-      .teacher-card-link .sth_det2 span {
-        display: inline-block;
-      }
-    </style>
-
-    <!-- START FOOTER -->
-
+    <section class="article-admin-area" dir="rtl" id="article-admin">
+      <div class="container">
+        <div class="article-admin-box">
+          <div class="article-admin-heading">
+            <h2>إدارة المقالات وإضافة مقال جديد</h2>
+            <p>
+              أضف مقالًا جديدًا ليظهر ضمن مقالات المدونة، ويمكنك تعديل المقالات
+              التي أضفتها أو حذفها.
+            </p>
+          </div>
+          <div id="admin-login-panel" class="admin-login-panel">
+            <h3>تسجيل دخول المدير</h3>
+            <p>سجّل الدخول بحساب المدير للوصول إلى إدارة المقالات.</p>
+            <form id="admin-login-form">
+              <div class="article-form-grid">
+                <div class="article-form-group">
+                  <label for="admin-email">البريد الإلكتروني</label>
+                  <input
+                    class="article-form-control"
+                    type="email"
+                    id="admin-email"
+                    autocomplete="username"
+                    required
+                    placeholder="البريد الإلكتروني"
+                  />
+                </div>
+                <div class="article-form-group">
+                  <label for="admin-password">كلمة المرور</label>
+                  <input
+                    class="article-form-control"
+                    type="password"
+                    id="admin-password"
+                    autocomplete="current-password"
+                    required
+                    placeholder="كلمة المرور"
+                  />
+                </div>
+              </div>
+              <div
+                id="admin-login-notice"
+                class="article-admin-notice"
+                role="status"
+              ></div>
+              <button
+                type="submit"
+                class="article-admin-btn primary"
+                id="admin-login-btn"
+              >
+                تسجيل الدخول
+              </button>
+            </form>
+          </div>
+          <div id="admin-editor" style="display: none">
+            <div
+              class="article-admin-actions"
+              style="justify-content: flex-start; margin-bottom: 22px"
+            >
+              <span
+                id="admin-account-label"
+                style="color: #555; align-self: center; margin-left: auto"
+              ></span>
+              <button
+                type="button"
+                class="article-admin-btn secondary"
+                id="admin-logout-btn"
+              >
+                تسجيل الخروج
+              </button>
+            </div>
+            <form id="article-form">
+              <input type="hidden" id="article-edit-id" />
+              <div class="article-form-grid">
+                <div class="article-form-group">
+                  <label for="article-title-input">عنوان المقال</label>
+                  <input
+                    class="article-form-control"
+                    type="text"
+                    id="article-title-input"
+                    maxlength="150"
+                    required
+                    placeholder="اكتب عنوان المقال"
+                  />
+                </div>
+                <div class="article-form-group">
+                  <label for="article-category-input">تصنيف المقال</label>
+                  <select
+                    class="article-form-control"
+                    id="article-category-input"
+                    required
+                  >
+                    <option value="">اختر التصنيف</option>
+                    <option>التأسيس</option>
+                    <option>المرحلة الابتدائية</option>
+                    <option>المرحلة المتوسطة</option>
+                    <option>المرحلة الثانوية</option>
+                    <option>المرحلة الجامعية</option>
+                    <option>القدرات والتحصيلي</option>
+                    <option>نصائح تعليمية</option>
+                    <option>دليل ولي الأمر</option>
+                    <option>أخرى</option>
+                  </select>
+                </div>
+                <div class="article-form-group full">
+                  <label for="article-excerpt-input"
+                    >نبذة المقال التي ستظهر في الكارد</label
+                  >
+                  <textarea
+                    class="article-form-control"
+                    id="article-excerpt-input"
+                    maxlength="500"
+                    required
+                    placeholder="اكتب نبذة مختصرة عن المقال"
+                  ></textarea>
+                </div>
+                <div class="article-form-group">
+                  <label for="article-date-input">تاريخ النشر</label>
+                  <input
+                    class="article-form-control"
+                    type="date"
+                    id="article-date-input"
+                    required
+                  />
+                </div>
+                <div class="article-form-group">
+                  <label for="article-author-input">اسم الكاتب</label>
+                  <input
+                    class="article-form-control"
+                    type="text"
+                    id="article-author-input"
+                    maxlength="100"
+                    value="فريق مدرسين ومدرسات"
+                    required
+                  />
+                </div>
+                <div class="article-form-group full">
+                  <label for="article-image-input">صورة المقال</label>
+                  <input
+                    class="article-form-control"
+                    type="file"
+                    id="article-image-input"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                  />
+                  <small style="display: block; color: #888; margin-top: 7px"
+                    >الحد الأقصى للصورة 2 ميجابايت. عند تعديل مقال يمكنك ترك
+                    الصورة دون اختيار للاحتفاظ بالصورة الحالية.</small
+                  >
+                  <img
+                    id="article-image-preview"
+                    class="article-image-preview"
+                    alt="معاينة صورة المقال"
+                  />
+                </div>
+                <div class="article-form-group full">
+                  <label for="article-content-input"
+                    >محتوى المقال بالكامل</label
+                  >
+                  <textarea
+                    class="article-form-control"
+                    id="article-content-input"
+                    required
+                    placeholder="اكتب محتوى المقال بالكامل. اترك سطرًا فارغًا بين كل فقرة وأخرى."
+                  ></textarea>
+                </div>
+              </div>
+              <div
+                id="article-admin-notice"
+                class="article-admin-notice"
+                role="status"
+              ></div>
+              <div class="article-admin-actions">
+                <button
+                  type="submit"
+                  class="article-admin-btn primary"
+                  id="article-submit-btn"
+                >
+                  <i class="fa-solid fa-plus"></i> إضافة المقال
+                </button>
+                <button
+                  type="button"
+                  class="article-admin-btn secondary"
+                  id="article-cancel-edit"
+                  style="display: none"
+                >
+                  إلغاء التعديل
+                </button>
+                <button
+                  type="reset"
+                  class="article-admin-btn secondary"
+                  id="article-reset-btn"
+                >
+                  تفريغ الحقول
+                </button>
+              </div>
+            </form>
+            <div class="saved-articles-admin">
+              <h3>المقالات التي أضفتها</h3>
+              <div id="saved-articles-list">
+                <p style="color: #888">لم تضف أي مقالات جديدة حتى الآن.</p>
+              </div>
+            </div>
+            <div class="admin-local-warning">
+              <i class="fa-solid fa-cloud-arrow-up"></i> المقالات والصور تُحفظ
+              الآن على قاعدة بيانات Supabase وتظهر للزوار من جميع الأجهزة.
+              صلاحيات الإضافة والتعديل والحذف متاحة لحساب المدير فقط.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <footer class="footer section-padding" dir="rtl">
       <div class="container">
         <div class="row footer-main-row">
-          <!-- WEBSITE INFO -->
           <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="single_footer footer-about">
-              <h4 class="footer-brand-title" style="color: #6338ee">
+              <h4 style="color: #6338ee">
                 <span style="color: #6338ee">موقع مدرسين و مدرسات</span>
               </h4>
               <p>
@@ -625,31 +988,22 @@
                 الخدمات التعليمية والمدرسين والمدرسات المتخصصين، ومساعدة الطلاب
                 وأولياء الأمور في مختلف المراحل الدراسية.
               </p>
-
-              <div class="social_profile">
-                <ul>
-                  <!-- أضف روابط حسابات التواصل الاجتماعي هنا -->
-                </ul>
-              </div>
+              <div class="social_profile"><ul></ul></div>
             </div>
           </div>
-
-          <!-- ABOUT LINKS -->
           <div class="col-lg-2 col-md-6 col-sm-6 col-12">
             <div class="single_footer">
               <h4>عن المنصة</h4>
               <ul>
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="about.html">من نحن</a></li>
-                <li><a href="instructor.html">المدرسين والمدرسات</a></li>
+                <li><a href="instructor.html">مدونتنا</a></li>
                 <li><a href="blog.html">الأقسام التعليمية</a></li>
                 <li><a href="faq.html">الأسئلة الشائعة</a></li>
                 <li><a href="contact.html">اتصل بنا</a></li>
               </ul>
             </div>
           </div>
-
-          <!-- EDUCATIONAL SERVICES -->
           <div class="col-lg-2 col-md-6 col-sm-6 col-12">
             <div class="single_footer">
               <h4>الأقسام التعليمية</h4>
@@ -685,39 +1039,31 @@
               </ul>
             </div>
           </div>
-
-          <!-- IMPORTANT LINKS -->
           <div class="col-lg-2 col-md-6 col-sm-6 col-12">
             <div class="single_footer">
               <h4>روابط مهمة</h4>
               <ul>
-                <li><a href="instructor.html">ابحث عن مدرس أو مدرسة</a></li>
-                <li><a href="ins_details.html">تفاصيل المدرسين</a></li>
-                <li><a href="pricing.html">خطط الأسعار</a></li>
+                <li><a href="instructor.html">مدونتنا ومقالاتنا</a></li>
+                <!-- <li><a href="pricing.html">خطط الأسعار</a></li> -->
                 <li><a href="contact.html">التسجيل والانضمام للمنصة</a></li>
                 <li><a href="contact.html">خدمات الطلاب</a></li>
                 <li><a href="contact.html">خدمات أولياء الأمور</a></li>
               </ul>
             </div>
           </div>
-
-          <!-- CONTACT INFO -->
           <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="single_footer footer-contact">
               <h4>معلومات التواصل</h4>
-
               <div class="sf_contact">
                 <span class="ti-location-pin"></span>
                 <p>المملكة العربية السعودية</p>
               </div>
-
               <div class="sf_contact">
                 <span class="ti-mobile"></span>
                 <p>
-                  <a href="tel:+966574550713" dir="ltr"> +966 57 455 0713 </a>
+                  <a href="tel:+966574550713" dir="ltr">+966 57 455 0713</a>
                 </p>
               </div>
-
               <div class="sf_contact">
                 <span class="ti-comment-alt"></span>
                 <p>
@@ -725,25 +1071,19 @@
                     href="https://wa.me/966574550713"
                     target="_blank"
                     rel="noopener noreferrer"
+                    >تواصل معنا عبر واتساب</a
                   >
-                    تواصل معنا عبر واتساب
-                  </a>
                 </p>
               </div>
-
               <div class="sf_contact">
                 <span class="ti-email"></span>
-                <p>
-                  <a href="contact.html">أرسل استفسارك الآن</a>
-                </p>
+                <p><a href="contact.html">أرسل استفسارك الآن</a></p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </footer>
-
-    <!-- FOOTER COPYRIGHT -->
     <div class="foot_copy" dir="rtl">
       <div class="container">
         <div class="footer_copyright">
@@ -753,490 +1093,561 @@
               >&copy; <span id="footer-year">2026</span></span
             >
           </p>
-
           <div class="developer-info">
-            <span class="developer-label">تصميم وتطوير</span>
-
-            <a
+            <span class="developer-label">تصميم وتطوير</span
+            ><a
               href="https://wa.me/201149744119"
               target="_blank"
               rel="noopener noreferrer"
               class="developer-name"
-            >
-              Abdelrahman Essam
-            </a>
-
-            <span class="footer-separator"></span>
-
-            <a
+              >Abdelrahman Essam</a
+            ><span class="footer-separator"></span
+            ><a
               href="https://wa.me/201149744119"
               target="_blank"
               rel="noopener noreferrer"
               class="developer-phone"
               dir="ltr"
+              ><i class="ti-mobile"></i> 01149744119</a
             >
-              <i class="ti-mobile"></i>
-              01149744119
-            </a>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- AUTOMATIC COPYRIGHT YEAR -->
+    <script src="assets/js/jquery-1.12.4.min.js"></script>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/modernizr-2.8.3.min.js"></script>
+    <script src="assets/js/jquery-simple-mobilemenu.js"></script>
+    <script src="assets/owlcarousel/js/owl.carousel.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/jquery.inview.min.js"></script>
+    <script src="assets/js/scrolltopcontrol.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        var footerYear = document.getElementById("footer-year");
+      const SUPABASE_URL = "https://tuyrdnypjbiuvzrazqbd.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_qlTbsNPCZXTRALoFypeVaw_0K1C5VAV";
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        if (footerYear) {
-          footerYear.textContent = new Date().getFullYear();
+      // المحتوى الأصلي للمقالات الأربعة؛ تتم إضافتها إلى قاعدة البيانات مرة واحدة إذا لم تكن موجودة.
+      const seedArticles = [
+        {
+          id: "article1",
+          title: "معلمة قدرات وتحصيلي بالرياض | تأسيس وتدريب",
+          excerpt:
+            "تعرف على أهمية الاستعداد المبكر لاختبارات القدرات العامة والتحصيلي، وكيف تساعدك خطة تدريب منظمة على تطوير مهاراتك ورفع مستوى أدائك في الاختبارات.",
+          image: "assets/img/team/team2.jpg",
+          date: "2026-12-01",
+          category: "القدرات والتحصيلي",
+          author: "فريق مدرسين ومدرسات",
+          content: `<p>تُعد اختبارات القدرات العامة والتحصيلي من المحطات المهمة في المسار التعليمي للطلاب، ولذلك فإن الاستعداد الجيد لها يحتاج إلى خطة واضحة وتدريب منتظم.</p><h3>ابدأ بفهم طبيعة الاختبار</h3><p>قبل البدء في الحل، تعرّف على أقسام الاختبار وأنواع الأسئلة والمهارات التي يقيسها. يساعدك ذلك على توزيع وقتك وتحديد الجوانب التي تحتاج إلى مزيد من التدريب.</p><h3>التدريب المنتظم يصنع الفرق</h3><p>خصص وقتًا ثابتًا للتدريب، وابدأ بالأساسيات ثم انتقل تدريجيًا إلى الأسئلة الأكثر تقدمًا. احرص على مراجعة أخطائك وفهم سبب الإجابة الصحيحة، بدلًا من الاكتفاء بحفظ الحلول.</p><h3>ضع خطة مراجعة واقعية</h3><p>قسّم المنهج إلى أجزاء صغيرة، وحدد أهدافًا أسبوعية قابلة للتحقيق، مع تخصيص وقت للمراجعة وحل نماذج تدريبية تحاكي الاختبار.</p><p>في موقع مدرسين ومدرسات نؤمن أن الفهم والتدريب والمتابعة المستمرة هي مفاتيح التقدم وتحقيق أفضل النتائج.</p>`,
+        },
+        {
+          id: "article2",
+          title: "كيف تساعد طفلك على تأسيس قوي في الرياضيات؟",
+          excerpt:
+            "التأسيس الصحيح في الرياضيات يبدأ بفهم المفاهيم الأساسية والتدرج في حل المسائل، مع التدريب المستمر وتشجيع الطالب على التفكير والاستنتاج.",
+          image: "assets/img/team/team1.jpg",
+          date: "2026-11-25",
+          category: "التأسيس",
+          author: "فريق مدرسين ومدرسات",
+          content: `<p>تكوين أساس قوي في الرياضيات يساعد الطالب على فهم الدروس الجديدة بثقة، ويقلل من صعوبة الانتقال بين المراحل الدراسية.</p><h3>ابدأ من مستوى الطالب</h3><p>من المهم تحديد المهارات التي يتقنها الطالب والجوانب التي تحتاج إلى دعم، ثم بناء خطة تأسيس تناسب مستواه الفعلي.</p><h3>الفهم قبل الحفظ</h3><p>استخدم الأمثلة البسيطة والوسائل البصرية والأنشطة اليومية لتوضيح المفاهيم الرياضية، وشجّع الطالب على شرح طريقة تفكيره.</p><h3>تدريب قصير ومستمر</h3><p>التدريب المنتظم لفترات مناسبة أفضل من جلسات طويلة ومتباعدة. احتفل بالتقدم وشجع المحاولة وتصحيح الأخطاء.</p>`,
+        },
+        {
+          id: "article3",
+          title: "أفضل طرق تنظيم وقت المذاكرة قبل الاختبارات",
+          excerpt:
+            "تنظيم الوقت ووضع جدول مذاكرة واقعي من أهم خطوات الاستعداد للاختبارات. تعرف على خطوات عملية تساعد الطالب على المراجعة بثقة وهدوء.",
+          image: "assets/img/team/team4.jpg",
+          date: "2026-11-18",
+          category: "نصائح تعليمية",
+          author: "فريق مدرسين ومدرسات",
+          content: `<p>يساعد تنظيم وقت المذاكرة على تقليل التوتر وتحسين الاستيعاب، خاصة عندما يقترب موعد الاختبارات وتتعدد المواد المطلوب مراجعتها.</p><h3>اكتب قائمة بالمواد والمهام</h3><p>ابدأ بحصر الدروس والموضوعات المطلوبة، ثم رتّبها حسب الأولوية ومدى احتياجك إلى المراجعة.</p><h3>قسّم وقتك إلى جلسات</h3><p>اجعل جلسات المذاكرة محددة، وخذ فواصل قصيرة بينها للحفاظ على التركيز. تجنب وضع جدول مزدحم يصعب الالتزام به.</p><h3>راجع واختبر نفسك</h3><p>لا تكتفِ بالقراءة؛ حل الأسئلة واسترجع المعلومات دون النظر إلى الكتاب، ثم راجع الأخطاء وحدد ما يحتاج إلى إعادة دراسة.</p>`,
+        },
+        {
+          id: "article4",
+          title: "كيف تختار المدرس المناسب لاحتياجات ابنك؟",
+          excerpt:
+            "اختيار المدرس المناسب يعتمد على التخصص والخبرة وطريقة الشرح والقدرة على متابعة مستوى الطالب وتحديد نقاط القوة والجوانب التي تحتاج إلى تطوير.",
+          image: "assets/img/team/team3.jpg",
+          date: "2026-11-10",
+          category: "دليل ولي الأمر",
+          author: "فريق مدرسين ومدرسات",
+          content: `<p>اختيار المدرس المناسب خطوة مؤثرة في رحلة الطالب التعليمية، ولا يعتمد الأمر على التخصص وحده، بل يشمل أسلوب الشرح والمتابعة والتواصل.</p><h3>تأكد من التخصص والمرحلة</h3><p>اختر مدرسًا لديه معرفة بالمادة والمرحلة الدراسية والمنهج الذي يدرسه الطالب.</p><h3>اهتم بطريقة الشرح</h3><p>الشرح الواضح والتدرج في عرض المعلومات وربطها بمستوى الطالب عوامل تساعد على بناء فهم حقيقي.</p><h3>تابع التقدم باستمرار</h3><p>اسأل عن مستوى الطالب ونقاط القوة والجوانب التي تحتاج إلى تحسين، واطلب خطة واضحة للمتابعة والتدريب.</p>`,
+        },
+      ];
+      let allArticles = [];
+      let adminArticles = [];
+      let currentUser = null;
+      let selectedImageFile = null;
+      let currentEditImageUrl = "";
+
+      const $ = (id) => document.getElementById(id);
+      function formatArabicDate(value) {
+        if (!value) return "";
+        const dateValue = String(value).slice(0, 10);
+        return new Intl.DateTimeFormat("ar-SA", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }).format(new Date(dateValue + "T12:00:00"));
+      }
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+      function showNotice(message, type) {
+        const notice = $("article-admin-notice");
+        notice.textContent = message;
+        notice.className = "article-admin-notice " + type;
+      }
+      function showLoginNotice(message, type) {
+        const notice = $("admin-login-notice");
+        notice.textContent = message;
+        notice.className = "article-admin-notice " + type;
+      }
+
+      function renderArticles() {
+        const container = $("articles-container");
+        const published = allArticles
+          .filter((a) => a.is_published !== false)
+          .sort((a, b) =>
+            String(b.published_at || "").localeCompare(
+              String(a.published_at || ""),
+            ),
+          );
+        $("articles-empty").style.display = published.length ? "none" : "block";
+        container.innerHTML = published
+          .map((article) => {
+            const id = article.id,
+              image = article.image_url || "assets/img/team/team2.jpg",
+              date = article.published_at || "";
+            const url = "ins_details.html?article=" + encodeURIComponent(id);
+            return `<div class="col-lg-4 col-md-6 col-sm-6 col-12"><article class="article-card">
+          <a class="article-card-image d-block" href="${url}"><img src="${escapeHTML(image)}" alt="${escapeHTML(article.title)}" loading="lazy"></a>
+          <div class="article-card-body"><div class="article-meta"><span><i class="fa-regular fa-calendar"></i>${escapeHTML(formatArabicDate(date))}</span><span><i class="fa-solid fa-folder"></i>${escapeHTML(article.category || "")}</span></div>
+          <h3><a href="${url}">${escapeHTML(article.title)}</a></h3><p>${escapeHTML(article.excerpt || "")}</p>
+          <a class="article-read-more" href="${url}">اقرأ المقال <i class="fa-solid fa-arrow-left"></i></a></div></article></div>`;
+          })
+          .join("");
+      }
+      async function loadPublishedArticles() {
+        const { data, error } = await db
+          .from("articles")
+          .select(
+            "id,title,excerpt,image_url,published_at,category,author,content,is_published",
+          )
+          .eq("is_published", true)
+          .order("published_at", { ascending: false });
+        if (error) {
+          $("articles-container").innerHTML =
+            '<div class="col-12"><p style="text-align:center;color:#a32121">تعذر تحميل المقالات حاليًا. يرجى تحديث الصفحة بعد قليل.</p></div>';
+          console.error(error);
+          return;
         }
+        allArticles = data || [];
+        renderArticles();
+      }
+      async function verifyAdmin(user) {
+        const { data, error } = await db.rpc("has_role", {
+          _user_id: user.id,
+          _role: "admin",
+        });
+        if (error) throw error;
+        return data === true;
+      }
+      function setAdminVisible(visible, user) {
+        $("admin-login-panel").style.display = visible ? "none" : "block";
+        $("admin-editor").style.display = visible ? "block" : "none";
+        if (visible) {
+          $("admin-account-label").textContent =
+            "مسجل الدخول: " + (user.email || "");
+        }
+      }
+      async function uploadArticleImage(file) {
+        if (!file) return currentEditImageUrl;
+        if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type))
+          throw new Error(
+            "نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WEBP أو GIF.",
+          );
+        if (file.size > 2 * 1024 * 1024)
+          throw new Error("حجم الصورة أكبر من 2 ميجابايت.");
+        const extension =
+          (file.name.split(".").pop() || "jpg")
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, "") || "jpg";
+        const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.${extension}`;
+        const { error } = await db.storage
+          .from("article-images")
+          .upload(path, file, { contentType: file.type, upsert: false });
+        if (error) throw error;
+        const { data } = db.storage.from("article-images").getPublicUrl(path);
+        return data.publicUrl;
+      }
+      async function seedMissingArticles() {
+        const ids = seedArticles.map((a) => a.id);
+        const { data: existing, error } = await db
+          .from("articles")
+          .select("id")
+          .in("id", ids);
+        if (error) throw error;
+        const existingIds = new Set((existing || []).map((a) => a.id));
+        const missing = seedArticles
+          .filter((a) => !existingIds.has(a.id))
+          .map((a) => ({
+            id: a.id,
+            title: a.title,
+            excerpt: a.excerpt,
+            image_url: a.image,
+            published_at: a.date,
+            category: a.category,
+            author: a.author,
+            content: a.content,
+            is_published: true,
+            author_id: null,
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString(),
+          }));
+        if (missing.length) {
+          const { error: insertError } = await db
+            .from("articles")
+            .insert(missing);
+          if (insertError) throw insertError;
+        }
+      }
+      async function migrateLegacyLocalArticles() {
+        let legacy = [];
+        try {
+          legacy = JSON.parse(
+            localStorage.getItem("modarsen_custom_articles_v1") || "[]",
+          );
+        } catch (_) {
+          legacy = [];
+        }
+        if (!Array.isArray(legacy) || !legacy.length) return;
+        let migrated = 0;
+        for (const item of legacy) {
+          try {
+            let imageUrl = item.image || "";
+            if (imageUrl.startsWith("data:image/")) {
+              const response = await fetch(imageUrl);
+              const blob = await response.blob();
+              const ext = (blob.type.split("/")[1] || "jpeg").replace(
+                "svg+xml",
+                "png",
+              );
+              const file = new File([blob], `legacy_${Date.now()}.${ext}`, {
+                type: blob.type,
+              });
+              imageUrl = await uploadArticleImage(file);
+            }
+            const row = {
+              id: String(item.id || "legacy_" + Date.now() + "_" + migrated),
+              title: item.title,
+              excerpt: item.excerpt || "",
+              image_url: imageUrl,
+              published_at: item.date || new Date().toISOString().slice(0, 10),
+              category: item.category || "أخرى",
+              author: item.author || "فريق مدرسين ومدرسات",
+              content: item.content || "",
+              is_published: true,
+              author_id: currentUser.id,
+              updated_at: new Date().toISOString(),
+            };
+            const { error } = await db
+              .from("articles")
+              .upsert(row, { onConflict: "id" });
+            if (error) throw error;
+            migrated++;
+          } catch (error) {
+            console.error("Legacy article migration error", error);
+          }
+        }
+        if (migrated === legacy.length) {
+          localStorage.removeItem("modarsen_custom_articles_v1");
+          showNotice(
+            `تم نقل ${migrated} مقال/مقالات قديمة إلى قاعدة البيانات بنجاح.`,
+            "success",
+          );
+        } else if (migrated) {
+          showNotice(
+            `تم نقل ${migrated} من ${legacy.length} مقالات قديمة. احتفظنا بالنسخة المحلية للمقالات المتبقية.`,
+            "error",
+          );
+        }
+      }
+      async function loadAdminArticles() {
+        const { data, error } = await db
+          .from("articles")
+          .select("*")
+          .order("published_at", { ascending: false });
+        if (error) throw error;
+        adminArticles = data || [];
+        renderManageList();
+      }
+      function renderManageList() {
+        const list = $("saved-articles-list");
+        if (!adminArticles.length) {
+          list.innerHTML =
+            '<p style="color:#888">لا توجد مقالات في قاعدة البيانات حتى الآن.</p>';
+          return;
+        }
+        list.innerHTML = adminArticles
+          .map(
+            (article) =>
+              `<div class="saved-article-row"><img src="${escapeHTML(article.image_url || "")}" alt=""><div class="saved-article-info"><strong>${escapeHTML(article.title)}</strong><small>${escapeHTML(article.category || "")} · ${escapeHTML(formatArabicDate(article.published_at))}</small></div><div class="saved-article-actions"><button type="button" class="edit" data-edit-id="${escapeHTML(article.id)}">تعديل</button><button type="button" class="delete" data-delete-id="${escapeHTML(article.id)}">حذف</button></div></div>`,
+          )
+          .join("");
+      }
+      function resetArticleForm() {
+        $("article-form").reset();
+        $("article-edit-id").value = "";
+        $("article-date-input").value = new Date().toISOString().slice(0, 10);
+        $("article-author-input").value = "فريق مدرسين ومدرسات";
+        $("article-image-preview").style.display = "none";
+        $("article-image-preview").src = "";
+        selectedImageFile = null;
+        currentEditImageUrl = "";
+        $("article-submit-btn").innerHTML =
+          '<i class="fa-solid fa-plus"></i> إضافة المقال';
+        $("article-cancel-edit").style.display = "none";
+      }
+      function editArticle(id) {
+        const article = adminArticles.find((item) => item.id === id);
+        if (!article) return;
+        $("article-edit-id").value = article.id;
+        $("article-title-input").value = article.title;
+        $("article-category-input").value = article.category || "";
+        $("article-excerpt-input").value = article.excerpt || "";
+        $("article-date-input").value = String(
+          article.published_at || "",
+        ).slice(0, 10);
+        $("article-author-input").value = article.author || "";
+        $("article-content-input").value = article.content || "";
+        selectedImageFile = null;
+        currentEditImageUrl = article.image_url || "";
+        const preview = $("article-image-preview");
+        if (currentEditImageUrl) {
+          preview.src = currentEditImageUrl;
+          preview.style.display = "block";
+        } else {
+          preview.style.display = "none";
+        }
+        $("article-submit-btn").innerHTML =
+          '<i class="fa-solid fa-save"></i> حفظ التعديلات';
+        $("article-cancel-edit").style.display = "inline-block";
+        document
+          .getElementById("article-admin")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+      async function handleLogin(event) {
+        event.preventDefault();
+        const button = $("admin-login-btn");
+        button.disabled = true;
+        button.textContent = "جارٍ تسجيل الدخول...";
+        try {
+          const email = $("admin-email").value.trim(),
+            password = $("admin-password").value;
+          const { data, error } = await db.auth.signInWithPassword({
+            email,
+            password,
+          });
+          if (error) throw error;
+          const user = data.user;
+          if (!user) throw new Error("تعذر التحقق من الحساب.");
+          const isAdmin = await verifyAdmin(user);
+          if (!isAdmin) {
+            await db.auth.signOut();
+            throw new Error("هذا الحساب لا يمتلك صلاحية مدير.");
+          }
+          currentUser = user;
+          setAdminVisible(true, user);
+          showLoginNotice("تم تسجيل الدخول بنجاح.", "success");
+          await seedMissingArticles();
+          await migrateLegacyLocalArticles();
+          await loadAdminArticles();
+          await loadPublishedArticles();
+          showNotice(
+            "تم الاتصال بقاعدة البيانات. يمكنك الآن إدارة المقالات.",
+            "success",
+          );
+        } catch (error) {
+          console.error(error);
+          showLoginNotice(
+            error.message ||
+              "تعذر تسجيل الدخول. تحقق من البيانات وحاول مرة أخرى.",
+            "error",
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = "تسجيل الدخول";
+        }
+      }
+      async function restoreAdminSession() {
+        try {
+          const { data } = await db.auth.getSession();
+          const user = data.session?.user;
+          if (!user) {
+            setAdminVisible(false);
+            await loadPublishedArticles();
+            return;
+          }
+          const isAdmin = await verifyAdmin(user);
+          if (!isAdmin) {
+            await db.auth.signOut();
+            setAdminVisible(false);
+            return;
+          }
+          currentUser = user;
+          setAdminVisible(true, user);
+          await seedMissingArticles();
+          await migrateLegacyLocalArticles();
+          await loadAdminArticles();
+        } catch (error) {
+          console.error("Admin session check:", error);
+          setAdminVisible(false);
+          showLoginNotice(
+            "تعذر التحقق من صلاحية المدير. حاول تسجيل الدخول مرة أخرى.",
+            "error",
+          );
+        }
+        await loadPublishedArticles();
+      }
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        $("article-admin").style.display = "block";
+        $("admin-login-form").addEventListener("submit", handleLogin);
+        $("admin-logout-btn").addEventListener("click", async () => {
+          await db.auth.signOut();
+          currentUser = null;
+          adminArticles = [];
+          setAdminVisible(false);
+          resetArticleForm();
+          showLoginNotice("تم تسجيل الخروج.", "success");
+        });
+        $("article-image-input").addEventListener("change", function (event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          if (file.size > 2 * 1024 * 1024) {
+            showNotice("حجم الصورة أكبر من 2 ميجابايت.", "error");
+            event.target.value = "";
+            selectedImageFile = null;
+            return;
+          }
+          selectedImageFile = file;
+          const preview = $("article-image-preview");
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = "block";
+        });
+        $("article-form").addEventListener("submit", async function (event) {
+          event.preventDefault();
+          if (!currentUser) return;
+          const button = $("article-submit-btn");
+          button.disabled = true;
+          button.textContent = "جارٍ الحفظ...";
+          try {
+            const editId = $("article-edit-id").value;
+            const existing = adminArticles.find((a) => a.id === editId);
+            const imageUrl = await uploadArticleImage(selectedImageFile);
+            if (!imageUrl) throw new Error("اختر صورة للمقال.");
+            const row = {
+              title: $("article-title-input").value.trim(),
+              excerpt: $("article-excerpt-input").value.trim(),
+              image_url: imageUrl,
+              published_at: $("article-date-input").value,
+              category: $("article-category-input").value,
+              author: $("article-author-input").value.trim(),
+              content: $("article-content-input").value.trim(),
+              is_published: true,
+              updated_at: new Date().toISOString(),
+            };
+            if (!row.title || !row.excerpt || !row.content || !row.published_at)
+              throw new Error("أكمل جميع البيانات المطلوبة.");
+            let result;
+            if (existing) {
+              result = await db
+                .from("articles")
+                .update(row)
+                .eq("id", editId)
+                .select()
+                .single();
+            } else {
+              row.id = "article_" + Date.now();
+              row.author_id = currentUser.id;
+              row.created_at = new Date().toISOString();
+              result = await db.from("articles").insert(row).select().single();
+            }
+            if (result.error) throw result.error;
+            showNotice(
+              existing
+                ? "تم تحديث المقال بنجاح."
+                : "تمت إضافة المقال ونشره بنجاح.",
+              "success",
+            );
+            resetArticleForm();
+            await loadAdminArticles();
+            await loadPublishedArticles();
+          } catch (error) {
+            console.error(error);
+            showNotice(error.message || "حدث خطأ أثناء حفظ المقال.", "error");
+          } finally {
+            button.disabled = false;
+            button.innerHTML = $("article-edit-id").value
+              ? '<i class="fa-solid fa-save"></i> حفظ التعديلات'
+              : '<i class="fa-solid fa-plus"></i> إضافة المقال';
+          }
+        });
+        $("saved-articles-list").addEventListener(
+          "click",
+          async function (event) {
+            const editButton = event.target.closest("[data-edit-id]");
+            const deleteButton = event.target.closest("[data-delete-id]");
+            if (editButton) {
+              editArticle(editButton.dataset.editId);
+              return;
+            }
+            if (deleteButton) {
+              const id = deleteButton.dataset.deleteId;
+              if (!confirm("هل أنت متأكد من حذف هذا المقال نهائيًا؟")) return;
+              const { error } = await db.from("articles").delete().eq("id", id);
+              if (error) {
+                showNotice(error.message, "error");
+                return;
+              }
+              adminArticles = adminArticles.filter((a) => a.id !== id);
+              renderManageList();
+              await loadPublishedArticles();
+              showNotice("تم حذف المقال بنجاح.", "success");
+            }
+          },
+        );
+        $("article-cancel-edit").addEventListener("click", resetArticleForm);
+        $("article-reset-btn").addEventListener("click", () =>
+          setTimeout(resetArticleForm, 0),
+        );
+        const year = $("footer-year");
+        if (year) year.textContent = new Date().getFullYear();
+        await restoreAdminSession();
       });
     </script>
-
-    <style>
-      /* ==============================
-   MAIN FOOTER
-============================== */
-
-      .footer {
-        width: 100%;
-        overflow: hidden;
-      }
-
-      .footer-main-row {
-        display: flex;
-        flex-wrap: wrap;
-        row-gap: 35px;
-      }
-
-      .footer-main-row > div {
-        min-width: 0;
-      }
-
-      .footer .single_footer {
-        width: 100%;
-        height: 100%;
-        overflow-wrap: break-word;
-      }
-
-      .footer .footer-logo {
-        display: inline-block;
-        max-width: 100%;
-        margin-bottom: 15px;
-      }
-
-      .footer .footer-logo img {
-        display: block;
-        max-width: 100%;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-      }
-
-      .footer .single_footer p {
-        line-height: 1.9;
-        overflow-wrap: break-word;
-      }
-
-      .footer .single_footer ul {
-        padding: 0;
-        margin: 0;
-        list-style: none;
-      }
-
-      .footer .single_footer ul li {
-        margin-bottom: 10px;
-      }
-
-      .footer .single_footer ul li a {
-        display: inline-block;
-        max-width: 100%;
-        line-height: 1.8;
-        overflow-wrap: break-word;
-        transition: all 0.3s ease;
-      }
-
-      /* CONTACT ITEMS */
-
-      .footer .sf_contact {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 15px;
-        min-width: 0;
-      }
-
-      .footer .sf_contact > span {
-        flex-shrink: 0;
-        margin-top: 5px;
-      }
-
-      .footer .sf_contact p {
-        min-width: 0;
-        margin: 0;
-        overflow-wrap: anywhere;
-      }
-
-      .footer .sf_contact a {
-        overflow-wrap: anywhere;
-      }
-
-      .footer .sf_contact a[dir="ltr"] {
-        display: inline-block;
-        unicode-bidi: isolate;
-        white-space: nowrap;
-      }
-
-      /* ==============================
-   COPYRIGHT
-============================== */
-
-      .foot_copy {
-        width: 100%;
-        background: #151515;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 18px 0;
-        overflow: hidden;
-      }
-
-      .foot_copy .footer_copyright {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin: 0;
-        padding: 0;
-      }
-
-      .foot_copy .copyright-text {
-        color: #cccccc;
-        font-size: 14px;
-        line-height: 1.8;
-        margin: 0;
-      }
-
-      .foot_copy .copyright-year {
-        color: #ffffff;
-        font-weight: 600;
-      }
-
-      .foot_copy .developer-info {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        min-width: 0;
-      }
-
-      .foot_copy .developer-label {
-        color: #999999;
-        font-size: 13px;
-      }
-
-      .foot_copy .developer-name,
-      .foot_copy .developer-phone {
-        color: #c0c0c0;
-        font-weight: 600;
-        font-size: 14px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-      }
-
-      .foot_copy .developer-name:hover,
-      .foot_copy .developer-phone:hover {
-        color: #ffffff;
-        text-decoration: none;
-      }
-
-      .foot_copy .developer-phone {
-        white-space: nowrap;
-      }
-
-      .foot_copy .developer-phone i {
-        margin-left: 5px;
-        font-size: 13px;
-      }
-
-      .foot_copy .footer-separator {
-        display: inline-block;
-        width: 1px;
-        height: 17px;
-        background: rgba(192, 192, 192, 0.35);
-        flex-shrink: 0;
-      }
-
-      /* ==============================
-   TABLETS
-============================== */
-
-      /* ==============================
-   TABLETS
-============================== */
-
-      @media (max-width: 991px) {
-        .footer-main-row {
-          row-gap: 32px;
-        }
-
-        .footer .single_footer {
-          height: auto;
-        }
-
-        .footer .single_footer p,
-        .footer .single_footer ul li,
-        .footer .single_footer ul li a {
-          font-size: 15px;
-        }
-
-        .foot_copy .footer_copyright {
-          justify-content: center;
-          text-align: center;
-        }
-      }
-
-      /* ==============================
-   MOBILE
-============================== */
-
-      @media (max-width: 767px) {
-        .footer {
-          padding-top: 50px;
-          padding-bottom: 40px;
-        }
-
-        .footer-main-row {
-          row-gap: 32px;
-        }
-
-        .footer-main-row > div {
-          width: 100%;
-        }
-
-        .footer .single_footer {
-          text-align: right;
-          margin-bottom: 0;
-        }
-
-        .footer .single_footer h4 {
-          font-size: 20px;
-          margin-bottom: 18px;
-        }
-
-        .footer .single_footer p,
-        .footer .single_footer ul li,
-        .footer .single_footer ul li a {
-          font-size: 16px;
-          line-height: 2;
-        }
-
-        .footer .single_footer ul li {
-          margin-bottom: 10px;
-        }
-
-        .footer .footer-logo img {
-          max-width: 190px;
-        }
-
-        .footer .sf_contact {
-          gap: 11px;
-          margin-bottom: 16px;
-        }
-
-        .footer .sf_contact p,
-        .footer .sf_contact a {
-          font-size: 15px;
-          line-height: 1.9;
-        }
-
-        .foot_copy {
-          padding: 22px 14px;
-        }
-
-        .foot_copy .footer_copyright {
-          flex-direction: column;
-          justify-content: center;
-          gap: 15px;
-          text-align: center;
-        }
-
-        .foot_copy .copyright-text {
-          font-size: 14px;
-        }
-
-        .foot_copy .developer-info {
-          justify-content: center;
-          gap: 11px;
-        }
-
-        .foot_copy .developer-label {
-          font-size: 14px;
-        }
-
-        .foot_copy .developer-name,
-        .foot_copy .developer-phone {
-          font-size: 15px;
-        }
-      }
-
-      /* ==============================
-   SMALL MOBILE
-============================== */
-
-      @media (max-width: 480px) {
-        .footer {
-          padding-top: 42px;
-          padding-bottom: 35px;
-        }
-
-        .footer-main-row {
-          row-gap: 30px;
-        }
-
-        .footer .single_footer h4 {
-          font-size: 19px;
-          margin-bottom: 16px;
-        }
-
-        .footer .single_footer p,
-        .footer .single_footer ul li,
-        .footer .single_footer ul li a {
-          font-size: 15px;
-          line-height: 2;
-        }
-
-        .footer .single_footer ul li {
-          margin-bottom: 9px;
-        }
-
-        .footer .footer-logo img {
-          max-width: 175px;
-        }
-
-        .footer .sf_contact {
-          gap: 10px;
-          margin-bottom: 15px;
-        }
-
-        .footer .sf_contact p,
-        .footer .sf_contact a {
-          font-size: 14px;
-        }
-
-        .foot_copy {
-          padding: 20px 12px;
-        }
-
-        .foot_copy .footer_copyright {
-          gap: 14px;
-        }
-
-        .foot_copy .copyright-text {
-          font-size: 13px;
-        }
-
-        .foot_copy .developer-info {
-          gap: 9px;
-        }
-
-        .foot_copy .developer-label {
-          font-size: 13px;
-        }
-
-        .foot_copy .developer-name,
-        .foot_copy .developer-phone {
-          font-size: 14px;
-        }
-      }
-
-      /* ==============================
-   VERY SMALL MOBILE
-============================== */
-
-      @media (max-width: 350px) {
-        .footer .single_footer h4 {
-          font-size: 18px;
-        }
-
-        .footer .single_footer p,
-        .footer .single_footer ul li,
-        .footer .single_footer ul li a {
-          font-size: 14px;
-          line-height: 1.9;
-        }
-
-        .footer .footer-logo img {
-          max-width: 155px;
-        }
-
-        .footer .sf_contact p,
-        .footer .sf_contact a {
-          font-size: 13px;
-        }
-
-        .foot_copy .footer_copyright {
-          gap: 12px;
-        }
-
-        .foot_copy .copyright-text {
-          font-size: 12px;
-        }
-
-        .foot_copy .developer-info {
-          flex-direction: column;
-          gap: 8px;
-        }
-
-        .foot_copy .developer-label {
-          width: 100%;
-          font-size: 13px;
-        }
-
-        .foot_copy .developer-name,
-        .foot_copy .developer-phone {
-          font-size: 13px;
-        }
-
-        .foot_copy .footer-separator {
-          display: none;
-        }
-      }
-    </style>
-
-    <!-- END FOOTER COPYRIGHT -->
-
-    <!-- Latest jQuery -->
-    <script src="assets/js/jquery-1.12.4.min.js"></script>
-    <!-- Latest compiled and minified Bootstrap -->
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <!-- modernizer JS -->
-    <script src="assets/js/modernizr-2.8.3.min.js"></script>
-    <!-- jquery-simple-mobilemenu.min -->
-    <script src="assets/js/jquery-simple-mobilemenu.js"></script>
-    <!-- owl-carousel min js  -->
-    <script src="assets/owlcarousel/js/owl.carousel.min.js"></script>
-    <!-- magnific-popup js -->
-    <script src="assets/js/jquery.magnific-popup.min.js"></script>
-    <!-- countTo js -->
-    <script src="assets/js/jquery.inview.min.js"></script>
-    <!-- scrolltopcontrol js -->
-    <script src="assets/js/scrolltopcontrol.js"></script>
-    <!-- WOW - Reveal Animations When You Scroll -->
-    <script src="assets/js/wow.min.js"></script>
-    <!-- scripts js -->
-    <script src="assets/js/scripts.js"></script>
-
-    <!-- زر واتساب عائم للشاشات الصغيرة -->
     <a
       href="https://wa.me/966574550713"
       target="_blank"
       rel="noopener noreferrer"
       class="whatsapp-float"
       aria-label="تواصل معنا عبر واتساب"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
+      ><i class="fa-brands fa-whatsapp"></i
+    ></a>
   </body>
 </html>
